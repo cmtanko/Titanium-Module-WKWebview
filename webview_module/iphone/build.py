@@ -28,7 +28,7 @@ def replace_vars(config,token):
 		idx2 = token.find(')',idx+2)
 		if idx2 == -1: break
 		key = token[idx+2:idx2]
-		if not config.has_key(key): break
+		if key not in config: break
 		token = token.replace('$(%s)' % key, config[key])
 		idx = token.find('$(')
 	return token
@@ -52,7 +52,7 @@ def generate_doc(config):
 	if not os.path.exists(docdir):
 		docdir = os.path.join(cwd,'..','documentation')
 	if not os.path.exists(docdir):
-		print "Couldn't find documentation file at: %s" % docdir
+		print("Couldn't find documentation file at: %s" % docdir)
 		return None
 
 	try:
@@ -111,11 +111,11 @@ def compile_js(manifest,config):
 	exports.close()
 
 def die(msg):
-	print msg
+	print(msg)
 	sys.exit(1)
 
 def warn(msg):
-	print "[WARN] %s" % msg
+	print("[WARN] %s" % msg)
 
 def validate_license():
 	license_file = os.path.join(cwd,'LICENSE')
@@ -138,8 +138,8 @@ def validate_manifest():
 		key,value = line.split(':')
 		manifest[key.strip()]=value.strip()
 	for key in required_module_keys:
-		if not manifest.has_key(key): die("missing required manifest key '%s'" % key)
-		if module_defaults.has_key(key):
+		if key not in manifest: die("missing required manifest key '%s'" % key)
+		if key in module_defaults:
 			defvalue = module_defaults[key]
 			curvalue = manifest[key]
 			if curvalue==defvalue: warn("please update the manifest key: '%s' to a non-default value" % key)
